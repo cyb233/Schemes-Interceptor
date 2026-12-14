@@ -185,7 +185,9 @@ public final class SettingsActivity extends AppCompatActivity {
         }
         if (id == R.id.action_about) {
             Log.d(TAG, "Showing about dialog");
-            SpannableString message = new SpannableString(getString(R.string.about_message));
+            SpannableString message = new SpannableString(
+                    getString(R.string.about_message, getLocalVersionName())
+            );
             Linkify.addLinks(message, Linkify.WEB_URLS);
             AlertDialog dialog = new AlertDialog.Builder(this)
                     .setTitle(R.string.about)

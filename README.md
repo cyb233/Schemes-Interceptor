@@ -2,7 +2,7 @@
 
 [English](README.en.md) | 简体中文
 
-一个用于按配置拦截多种 URL Scheme 的 Android 应用。应用通过透明的 `BlankActivity` 接收 Scheme Intent，并立即关闭自身；用户可以在设置页按 Scheme 管理拦截开关。
+一个用于按配置拦截多种 URL Scheme 的 Android 应用。每个 Scheme 提供立即关闭的透明拦截入口，以及显示秒表页面的“Schemes 拦截器计时”入口；用户可以在设置页按 Scheme 管理这两个入口。
 
 ## 截图
 
@@ -13,6 +13,7 @@
 - 从 `schemes.json` 自动生成 URL Scheme 对应的 `activity-alias`。
 - 同一 Scheme 自动去重，并合并多个描述，例如 `QQ / TIM`。
 - 透明拦截 Activity 收到 Intent 后立即 `finish()`。
+- “Schemes 拦截器计时”入口会显示从零开始且带毫秒的秒表，应用进入后台时暂停计时；可选 15、30、46 或 60 秒后自动返回，选中项会持续高亮，再次点击可取消，也可手动返回。
 - 设置页使用 RecyclerView 展示所有 Scheme。
 - 显示能够处理对应 Scheme 的其他已安装应用，并排除本应用。
 - 按 Scheme 字母顺序排序。
@@ -153,7 +154,7 @@ gradle installDebug
 
 `app/src/main/AndroidManifest.xml`
 
-每个 alias 都指向 `.BlankActivity`。alias 名称由 Scheme 和哈希值生成，`SchemeManager` 使用相同算法定位组件，因此修改 Scheme 后也能正确控制对应开关。
+每个 Scheme 会生成一个指向 `.BlankActivity` 的透明拦截 alias，以及一个显示应用名称加“计时”并指向 `.TimedBrowseActivity` 的 alias。两个入口共用 Scheme 开关。
 
 ## 项目结构
 

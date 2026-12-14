@@ -21,6 +21,15 @@
     <string name="debug_launch_failed">无法启动：系统或目标应用拒绝了此 URI</string>
     <string name="debug_scheme_filled">已将 %1$s 填入调试输入框</string>
     <string name="intercepted_scheme">%1$s 打开了 %2$s://</string>
+    <string name="timed_browse_option">Schemes 拦截器计时</string>
+    <string name="timed_browse_title">Schemes 拦截器计时</string>
+    <string name="timed_browse_elapsed_zero">00:00:00.000</string>
+    <string name="timed_browse_elapsed">%1$02d:%2$02d:%3$02d.%4$03d</string>
+    <string name="timed_browse_auto_return_15">15 秒后自动返回</string>
+    <string name="timed_browse_auto_return_30">30 秒后自动返回</string>
+    <string name="timed_browse_auto_return_46">46 秒后自动返回</string>
+    <string name="timed_browse_auto_return_60">60 秒后自动返回</string>
+    <string name="timed_browse_return">返回</string>
     <string name="clear_default">清除默认</string>
     <string name="unknown_caller">未知应用</string>
     <string name="enabled">启用 %1$s</string>

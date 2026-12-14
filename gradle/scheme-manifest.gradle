@@ -79,6 +79,19 @@ def generateSchemeManifest = tasks.register('generateSchemeManifest') {
                 <category android:name=\"android.intent.category.BROWSABLE\" />
                 <data android:scheme=\"${escapedScheme}\" />
             </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=\".${aliasNameFor(scheme)}_TimedBrowse\"
+            android:targetActivity=\".TimedBrowseActivity\"
+            android:label=\"@string/timed_browse_option\"
+            android:exported=\"true\"
+            android:enabled=\"true\">
+            <intent-filter>
+                <action android:name=\"android.intent.action.VIEW\" />
+                <category android:name=\"android.intent.category.DEFAULT\" />
+                <category android:name=\"android.intent.category.BROWSABLE\" />
+                <data android:scheme=\"${escapedScheme}\" />
+            </intent-filter>
         </activity-alias>"""
         }.join('\n\n')
 

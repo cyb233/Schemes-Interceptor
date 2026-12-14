@@ -29,6 +29,10 @@
             android:theme="@style/Theme.SchemesInterceptor.Transparent" />
 
         <activity
+            android:name=".TimedBrowseActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".JumpRecordsActivity"
             android:exported="false" />
 

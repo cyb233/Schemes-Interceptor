@@ -398,9 +398,19 @@ public final class SchemeManager {
 
     public boolean isAliasEnabled(@NonNull String scheme) {
         int state = packageManager.getComponentEnabledSetting(aliasComponent(scheme));
+        int timedBrowseState = packageManager.getComponentEnabledSetting(timedBrowseAliasComponent(scheme));
+        if (timedBrowseState != state) {
+            packageManager.setComponentEnabledSetting(
+                    timedBrowseAliasComponent(scheme),
+                    state,
+                    PackageManager.DONT_KILL_APP
+            );
+            timedBrowseState = state;
+        }
         boolean enabled = state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
                 || state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
-        Log.v(TAG, "Alias state: scheme=" + scheme + ", state=" + state + ", enabled=" + enabled);
+        Log.v(TAG, "Alias state: scheme=" + scheme + ", state=" + state
+                + ", timedBrowseState=" + timedBrowseState + ", enabled=" + enabled);
         return enabled;
     }
 
@@ -413,6 +423,13 @@ public final class SchemeManager {
                         : PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                 PackageManager.DONT_KILL_APP
         );
+        packageManager.setComponentEnabledSetting(
+                timedBrowseAliasComponent(scheme),
+                enabled
+                        ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                        : PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP
+        );
     }
 
     @NonNull
@@ -420,6 +437,14 @@ public final class SchemeManager {
         return new ComponentName(
                 appContext.getPackageName(),
                 appContext.getPackageName() + "." + aliasClassName(scheme)
+        );
+    }
+
+    @NonNull
+    private ComponentName timedBrowseAliasComponent(@NonNull String scheme) {
+        return new ComponentName(
+                appContext.getPackageName(),
+                appContext.getPackageName() + "." + aliasClassName(scheme) + "_TimedBrowse"
         );
     }
 

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Schemes 拦截器 Debug</string>
+    <string name="timed_browse_option">Schemes 拦截器 Debug 计时</string>
+    <string name="timed_browse_title">Schemes 拦截器 Debug 计时</string>
     <string name="window_recording_service_label">Schemes 拦截器 Debug 应用窗口切换记录</string>
 </resources>

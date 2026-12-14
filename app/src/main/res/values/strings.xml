@@ -21,6 +21,15 @@
     <string name="debug_launch_failed">Unable to launch: the system or target app rejected this URI</string>
     <string name="debug_scheme_filled">Filled %1$s into the debug field</string>
     <string name="intercepted_scheme">%1$s opened %2$s://</string>
+    <string name="timed_browse_option">Schemes Interceptor Timer</string>
+    <string name="timed_browse_title">Schemes Interceptor Timer</string>
+    <string name="timed_browse_elapsed_zero">00:00:00.000</string>
+    <string name="timed_browse_elapsed">%1$02d:%2$02d:%3$02d.%4$03d</string>
+    <string name="timed_browse_auto_return_15">Return automatically after 15 seconds</string>
+    <string name="timed_browse_auto_return_30">Return automatically after 30 seconds</string>
+    <string name="timed_browse_auto_return_46">Return automatically after 46 seconds</string>
+    <string name="timed_browse_auto_return_60">Return automatically after 60 seconds</string>
+    <string name="timed_browse_return">Return</string>
     <string name="clear_default">Clear default</string>
     <string name="unknown_caller">Unknown app</string>
     <string name="enabled">Enable %1$s</string>

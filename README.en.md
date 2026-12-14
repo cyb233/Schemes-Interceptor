@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-An Android application that intercepts multiple URL Schemes based on configuration. A transparent `BlankActivity` receives a Scheme Intent and immediately finishes; users can manage interception switches by Scheme from the settings screen.
+An Android application that intercepts multiple URL Schemes based on configuration. Each Scheme has an immediate transparent interception option and an app-name-plus-“Timer” option that opens a stopwatch page. Users can manage both options together by Scheme from the settings screen.
 
 ## Screenshots
 
@@ -13,6 +13,7 @@ An Android application that intercepts multiple URL Schemes based on configurati
 - Automatically generates URL Scheme `activity-alias` entries from `schemes.json`.
 - Deduplicates identical Schemes and merges descriptions, for example `QQ / TIM`.
 - Finishes the transparent interception Activity immediately after receiving an intent.
+- Shows a millisecond stopwatch starting at zero in the app-name-plus-“Timer” option, pauses it while the app is in the background, and offers automatic return after 15, 30, 46 or 60 seconds. The selected option stays highlighted and can be canceled by tapping it again. A manual return button is also available.
 - Displays all Scheme entries in a RecyclerView settings screen.
 - Shows other installed applications that handle each Scheme, excluding this application.
 - Sorts entries alphabetically by Scheme.
@@ -153,7 +154,7 @@ The source template is:
 
 `app/src/main/AndroidManifest.xml`
 
-Every alias targets `.BlankActivity`. The alias name is derived from the Scheme and a hash value. `SchemeManager` uses the same algorithm to locate the corresponding component and control its enabled state.
+Each Scheme generates a transparent interception alias targeting `.BlankActivity` and an app-name-plus-“Timer” alias targeting `.TimedBrowseActivity`. Both options share the Scheme's enable switch.
 
 ## Project Structure
 
